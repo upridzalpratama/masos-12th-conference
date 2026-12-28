@@ -112,3 +112,30 @@ form.addEventListener('submit', (e) => {
   location.href = `mailto:${form.dataset.mailto}?subject=${subject}&body=${body}`;
   form.querySelector('.form-status').textContent = `Your email app should open. If it does not, write to ${form.dataset.mailto}.`;
 });
+
+// Navigation
+const nav = document.getElementById('site-nav');
+const navToggle = document.querySelector('.nav-toggle');
+const setNav = (open) => {
+  nav.classList.toggle('is-open', open);
+  navToggle.setAttribute('aria-expanded', open);
+};
+navToggle.addEventListener('click', () => setNav(!nav.classList.contains('is-open')));
+nav.addEventListener('click', (e) => {
+  if (e.target.closest('a')) setNav(false);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || !nav.classList.contains('is-open')) return;
+  setNav(false);
+  navToggle.focus();
+});
+
+const navLinks = [...nav.querySelectorAll('a')];
+const activeSection = new IntersectionObserver((entries) => {
+  for (const { isIntersecting, target } of entries) {
+    const link = navLinks.find((a) => a.hash === `#${target.id}`);
+    if (isIntersecting) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
+}, { rootMargin: '-40% 0px -60% 0px' });
+navLinks.forEach((a) => activeSection.observe(document.querySelector(a.hash)));

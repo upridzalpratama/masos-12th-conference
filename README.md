@@ -11,6 +11,7 @@ Then open http://localhost:8000.
 ## Things to know
 
 - Replace the poster: `images/poster-placeholder.svg` is used in the Overview section of `index.html` (image, preview link and download button).
+- The header navigation is an addition; it is not part of the Elementor template.
 - The contact form has no backend. It opens the visitor's email app with a message to info@masosconference.com.
 - The countdown target is set in `data-due` in `index.html` (August 3, 2027, 08:00 UTC+7).
 
